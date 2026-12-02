@@ -6,6 +6,8 @@ const APP_SHELL = [
   "./manifest.json",
   OFFLINE_URL,
   "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
   "./icon-maskable.svg",
   "./ilovenote-note-1796169474034.png",
   "./svg-xmlnshttpw.png"
