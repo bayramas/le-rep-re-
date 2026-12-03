@@ -1,4 +1,4 @@
-const CACHE_NAME = "le-repere-v2";
+const CACHE_NAME = "le-repere-v3";
 const OFFLINE_URL = "./offline.html";
 const APP_SHELL = [
   "./",
