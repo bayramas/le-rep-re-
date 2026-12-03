@@ -109,20 +109,20 @@
     const gameGrid=document.querySelector('#gameGrid');
     const gameStatus=document.querySelector('#gameStatus');
     const attemptCount=document.querySelector('#attemptCount');
-    let winningButton=0, attempts=0, gameWon=false;
+    let winningButton=0, attempts=0, gameWon=false, gameOver=false;
     function startSecretGame(){
-      attempts=0;gameWon=false;
+      attempts=0;gameWon=false;gameOver=false;
       winningButton=Math.floor(Math.random()*9);
       gameGrid.innerHTML='';
       gameStatus.textContent='Choisis un bouton pour trouver le bon !';
-      attemptCount.textContent='Essais : 0';
+      attemptCount.textContent='Chances : 0/3';
       for(let i=0;i<9;i++){
         const button=document.createElement('button');
         button.type='button';button.className='game-cell';button.textContent='?';
         button.setAttribute('aria-label','Bouton mystère '+(i+1));
         button.addEventListener('click',()=>{
-          if(gameWon||button.disabled)return;
-          attempts++;attemptCount.textContent='Essais : '+attempts;
+          if(gameWon||gameOver||button.disabled)return;
+          attempts++;attemptCount.textContent='Chances : '+attempts+'/3';
           if(i===winningButton){
             gameWon=true;button.textContent='🏆';button.classList.add('winner');
             gameGrid.querySelectorAll('button').forEach(cell=>cell.disabled=true);
@@ -137,7 +137,13 @@
             gameStatus.innerHTML='<strong>'+msg.win+'</strong><br>'+msg.send+'<br><a href="mailto:sanemnathan@gmail.com">✉️ '+msg.email+'</a> · <a href="https://www.instagram.com/le.repere.officiel/" target="_blank" rel="noopener noreferrer">📸 '+msg.insta+' @le.repere.officiel</a>';
           }else{
             button.textContent='❌';button.disabled=true;
-            gameStatus.textContent='Pas celui-là ! Essaie un autre bouton.';
+            if(attempts>=3){
+              gameOver=true;
+              gameGrid.querySelectorAll('button').forEach(cell=>cell.disabled=true);
+              gameStatus.textContent='😕 Perdu ! Tu as utilisé tes 3 chances. Appuie sur « Recommencer » pour rejouer.';
+            }else{
+              gameStatus.textContent='Pas celui-là ! Il te reste '+(3-attempts)+' chance(s).';
+            }
           }
         });
         gameGrid.appendChild(button);
