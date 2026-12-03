@@ -3,41 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07152f">
+  <meta name="theme-color" content="#08091d">
   <meta name="description" content="Le Repère : ton portail internet. Retrouve tes sites préférés au même endroit.">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./ilovenote-note-1796169474034.png" type="image/png">
-  <link rel="apple-touch-icon" href="./ilovenote-note-1796169474034.png">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <title>Le Repère — Ton portail internet</title>
   <style>
-    :root{color-scheme:dark;--bg:#061126;--panel:#0d2041;--blue:#168cff;--cyan:#55d9ff;--muted:#a9bad4;--white:#f5f9ff}
-    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% -20%,#123b78 0,transparent 55%),var(--bg);color:var(--white);min-height:100vh}
+    :root{color-scheme:dark;--bg:#08091d;--panel:#111432;--blue:#168cff;--cyan:#42f5ff;--violet:#9b5cff;--pink:#ff4fd8;--muted:#bac5e8;--white:#f8f8ff}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 8% 0%,#163b85 0,transparent 35%),radial-gradient(ellipse at 92% 18%,#45146c 0,transparent 34%),var(--bg);color:var(--white);min-height:100vh}
     a{color:inherit;text-decoration:none}.wrap{width:min(1050px,92%);margin:auto}
     header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.5px}.brand img{width:44px;height:44px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.5px}.brand img{width:48px;height:48px;filter:drop-shadow(0 0 10px #36e9ff99)}
     .tag{font-size:.82rem;color:var(--cyan);border:1px solid #2365a8;padding:7px 11px;border-radius:999px}
     .hero{text-align:center;padding:34px 0 22px}.eyebrow{color:var(--cyan);font-weight:750;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}
-    h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1;margin:14px 0;background:linear-gradient(90deg,#fff,#65caff);background-clip:text;color:transparent}
+    h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1;margin:14px 0;background:linear-gradient(90deg,#fff,#42f5ff 38%,#bd75ff 72%,#ff70db);background-clip:text;color:transparent}
     .hero p{color:var(--muted);font-size:1.08rem;max-width:560px;margin:16px auto 25px}
-    .search{max-width:620px;margin:0 auto;display:flex;gap:9px;background:#0d2041;padding:8px;border:1px solid #244c7e;border-radius:16px;box-shadow:0 12px 40px #0005}
-    .search input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:10px;font:inherit}.search button,.primary{background:linear-gradient(100deg,#0879ed,#16b8f5);border:0;border-radius:11px;color:white;font-weight:800;padding:11px 17px;cursor:pointer}
+    .search{max-width:620px;margin:0 auto;display:flex;gap:9px;background:#111432dd;padding:8px;border:1px solid #5b65c9;border-radius:16px;box-shadow:0 0 24px #6b4dff2b,0 12px 40px #0005}
+    .search input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:10px;font:inherit}.search button,.primary{background:linear-gradient(105deg,#0879ed,#7b4dff 55%,#ed4bc8);box-shadow:0 0 18px #3e8bff55;border:0;border-radius:11px;color:white;font-weight:800;padding:11px 17px;cursor:pointer}
     section{padding:15px 0 20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:16px}.section-head h2{margin:0;font-size:1.45rem}.section-head span{color:var(--muted);font-size:.88rem}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
-    .tile{background:linear-gradient(145deg,#10284e,#0a1934);border:1px solid #1d3d68;border-radius:12px;padding:10px 9px;min-height:76px;transition:.18s;text-align:center}
-    .tile:hover{transform:translateY(-3px);border-color:#269cff;box-shadow:0 10px 28px #007bff20}.emoji{font-size:1.25rem}.tile strong{display:block;margin-top:4px;font-size:.82rem}.tile small{color:var(--muted);font-size:.68rem;display:block;margin-top:2px}
-    .empty{display:none;color:var(--muted);padding:20px;text-align:center}
-    .feature{background:linear-gradient(120deg,#0d2b55,#10204a);border:1px solid #24538a;border-radius:20px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .tile{background:linear-gradient(145deg,#151b42ee,#10132eee);border:1px solid #4554a9;border-radius:13px;padding:10px 8px;min-height:76px;transition:.2s;text-align:center;box-shadow:inset 0 0 16px #6655ff0a}
+    .tile:hover{transform:translateY(-3px);border-color:#42f5ff;box-shadow:0 0 18px #42f5ff55,0 0 28px #a855f733}.emoji{font-size:1.25rem}.tile strong{display:block;margin-top:4px;font-size:.82rem}.tile small{color:var(--muted);font-size:.68rem;display:block;margin-top:2px}
+    .section-head h2{text-shadow:0 0 15px #8b67ff66}.primary:hover,.search button:hover{filter:brightness(1.15);box-shadow:0 0 24px #a34dff88}\n    .empty{display:none;color:var(--muted);padding:20px;text-align:center}
+    .feature{background:linear-gradient(120deg,#112c61,#31154e);border:1px solid #665bcb;box-shadow:0 0 25px #744bff22;border-radius:20px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
     .feature p{color:var(--muted);margin:7px 0 0}.feature h3{margin:0}
     footer{text-align:center;color:#91a5c4;padding:34px 0 45px;font-size:.85rem}
 
-    .game-panel{display:block;margin-top:10px;background:linear-gradient(145deg,#10284e,#0a1934);border:1px solid #2872b8;border-radius:20px;padding:20px}
+    .game-panel{display:block;margin-top:10px;background:linear-gradient(145deg,#11285a,#241344);border:1px solid #7d68ed;border-radius:20px;padding:20px;box-shadow:0 0 28px #6b4dff2b}
     .game-panel h3{margin:0 0 8px;font-size:1.25rem}
     .game-description,.game-status{color:var(--muted)}
     .game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0;max-width:390px}
-    .game-cell{min-height:54px;border:1px solid #2b5b91;border-radius:11px;background:#102b54;color:white;font-size:1.35rem;font-weight:800;cursor:pointer}
+    .game-cell{min-height:54px;border:1px solid #3e9fdb;border-radius:11px;background:linear-gradient(145deg,#132e61,#241642);box-shadow:inset 0 0 16px #39cfff1c;color:white;font-size:1.35rem;font-weight:800;cursor:pointer}
     .game-cell:active{transform:scale(.97)}
     .game-cell:disabled{cursor:default;opacity:.8}
-    .game-cell.winner{background:linear-gradient(100deg,#0879ed,#16b8f5);border-color:#65d9ff}
+    .game-cell.winner{background:linear-gradient(100deg,#0879ed,#16b8f5);border-color:#65d9ff;box-shadow:0 0 20px #38dfff88}
     .game-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
     .game-status{min-height:26px;margin:8px 0 14px}
     @media(max-width:500px){header{padding-top:17px}.tag{font-size:.72rem}.hero{padding-top:35px}.search button{padding:10px 12px}.game-cell{min-height:68px}}
@@ -168,6 +168,7 @@
       ['Google One','💠','Stockage et services','https://one.google.com/'],
       ['Google Account','👤','Compte Google','https://myaccount.google.com/']
     ];
+    const extraSites=[["Netflix","🎬","Films et séries","https://www.netflix.com/"],["Disney+","🏰","Streaming","https://www.disneyplus.com/"],["Prime Video","📺","Streaming","https://www.primevideo.com/"],["Twitch","🟣","Lives","https://www.twitch.tv/"],["Spotify","🎧","Musique","https://open.spotify.com/"],["SoundCloud","☁️","Audio","https://soundcloud.com/"],["Deezer","🎶","Musique","https://www.deezer.com/"],["Pinterest","📌","Inspirations","https://www.pinterest.com/"],["Snapchat","👻","Réseau social","https://www.snapchat.com/"],["Facebook","🔵","Réseau social","https://www.facebook.com/"],["Threads","🧵","Discussions","https://www.threads.net/"],["Reddit","👽","Communautés","https://www.reddit.com/"],["X","𝕏","Actualités","https://x.com/"],["LinkedIn","💼","Professionnel","https://www.linkedin.com/"],["WhatsApp","💚","Messagerie","https://web.whatsapp.com/"],["Telegram","✈️","Messagerie","https://web.telegram.org/"],["Messenger","💬","Messages","https://www.messenger.com/"],["BeReal","📸","Photos","https://bereal.com/"],["Tumblr","🌌","Blogs","https://www.tumblr.com/"],["Bluesky","🦋","Réseau social","https://bsky.app/"],["Roblox","🧱","Jeux","https://www.roblox.com/"],["Minecraft","⛏️","Jeu vidéo","https://www.minecraft.net/"],["Fortnite","🚌","Jeu vidéo","https://www.fortnite.com/"],["Steam","🎮","Jeux PC","https://store.steampowered.com/"],["Epic Games","🕹️","Jeux PC","https://store.epicgames.com/"],["PlayStation","🎮","Gaming","https://www.playstation.com/"],["Xbox","🟩","Gaming","https://www.xbox.com/"],["Nintendo","🍄","Gaming","https://www.nintendo.com/"],["GeForce NOW","☁️","Cloud gaming","https://www.nvidia.com/geforce-now/"],["itch.io","👾","Jeux indés","https://itch.io/"],["Chess.com","♟️","Échecs","https://www.chess.com/"],["Pokémon","⚡","Univers Pokémon","https://www.pokemon.com/"],["EA","⚽","Jeux EA","https://www.ea.com/"],["Riot Games","🎯","Jeux Riot","https://www.riotgames.com/"],["Canva","🎨","Design","https://www.canva.com/"],["Adobe Express","🪄","Création","https://www.adobe.com/express/"],["Photopea","🖼️","Éditeur photo","https://www.photopea.com/"],["Figma","🧩","Design UI","https://www.figma.com/"],["CapCut","✂️","Montage vidéo","https://www.capcut.com/"],["Pixlr","🌈","Retouche photo","https://pixlr.com/"],["Remove.bg","🪄","Détourage","https://www.remove.bg/"],["Krita","🖌️","Dessin","https://krita.org/"],["Sketchfab","🧊","Modèles 3D","https://sketchfab.com/"],["Tinkercad","🧱","Création 3D","https://www.tinkercad.com/"],["Blender","🍩","3D et animation","https://www.blender.org/"],["Prezi","🎤","Présentations","https://prezi.com/"],["Genially","✨","Interactif","https://genially.com/"],["Wikipedia","📚","Encyclopédie","https://www.wikipedia.org/"],["Duolingo","🦉","Langues","https://www.duolingo.com/"],["Khan Academy","🎓","Apprendre","https://www.khanacademy.org/"],["W3Schools","💻","Coder","https://www.w3schools.com/"],["MDN","📘","Documentation web","https://developer.mozilla.org/"],["GitHub","🐙","Code","https://github.com/"],["CodePen","🖊️","Tester du code","https://codepen.io/"],["Replit","🧑‍💻","Coder en ligne","https://replit.com/"],["Stack Overflow","🧰","Questions tech","https://stackoverflow.com/"],["Notion","📓","Organisation","https://www.notion.so/"],["Trello","📋","Organisation","https://trello.com/"],["Miro","🧠","Tableau","https://miro.com/"],["Dropbox","📦","Stockage","https://www.dropbox.com/"],["WeTransfer","📤","Transfert fichiers","https://wetransfer.com/"],["Proton Mail","🛡️","E-mail","https://mail.proton.me/"],["Outlook","📨","E-mail","https://outlook.live.com/"],["Microsoft 365","🪟","Bureautique","https://www.microsoft365.com/"],["OneDrive","☁️","Stockage","https://onedrive.live.com/"],["Word Online","📄","Documents","https://word.cloud.microsoft/"],["Excel Online","📊","Tableur","https://excel.cloud.microsoft/"],["PowerPoint","📽️","Présentations","https://powerpoint.cloud.microsoft/"],["BBC News","🌍","Actualités","https://www.bbc.com/news"],["Euronews","🗞️","Actualités Europe","https://www.euronews.com/"],["RTBF","🇧🇪","Infos Belgique","https://www.rtbf.be/"],["VRT NWS","🇧🇪","Nieuws","https://www.vrt.be/vrtnws/"],["Le Soir","📰","Presse belge","https://www.lesoir.be/"],["Météo Belgique","🌦️","Météo","https://www.meteo.be/"],["SNCB","🚆","Trains","https://www.belgiantrain.be/"],["De Lijn","🚌","Bus et trams","https://www.delijn.be/"],["TEC","🚍","Bus et trams","https://www.letec.be/"],["STIB","🚇","Transports","https://www.stib-mivb.be/"],["Amazon","📦","Boutique","https://www.amazon.com/"],["eBay","🏷️","Petites annonces","https://www.ebay.com/"],["Vinted","👕","Seconde main","https://www.vinted.be/"],["Etsy","🧶","Créations","https://www.etsy.com/"],["AliExpress","🛒","Boutique","https://www.aliexpress.com/"],["Booking","🛏️","Hébergements","https://www.booking.com/"],["Airbnb","🏡","Logements","https://www.airbnb.com/"],["Tripadvisor","🧭","Avis voyages","https://www.tripadvisor.com/"],["Speedtest","⚡","Connexion internet","https://www.speedtest.net/"],["VirusTotal","🛡️","Vérifier un lien","https://www.virustotal.com/"],["Archive.org","🗃️","Archives du web","https://archive.org/"],["Timeanddate","🕒","Heure et calendrier","https://www.timeanddate.com/"]];const extraGrid=document.querySelector('#moreSites');extraSites.forEach(([n,e,d,u])=>{const a=document.createElement('a');a.className='tile';a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.innerHTML='<span class="emoji">'+e+'</span><strong>'+n+'</strong><small>'+d+'</small>';extraGrid.appendChild(a);});
     const googleGrid=document.querySelector('#googleSites');
     googleShortcuts.forEach(([name,emoji,desc,url])=>{
       const a=document.createElement('a');a.className='tile';a.href=url;a.target='_blank';a.rel='noopener noreferrer';
