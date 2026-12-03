@@ -29,7 +29,18 @@
     .feature{background:linear-gradient(120deg,#0d2b55,#10204a);border:1px solid #24538a;border-radius:20px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
     .feature p{color:var(--muted);margin:7px 0 0}.feature h3{margin:0}
     footer{text-align:center;color:#91a5c4;padding:34px 0 45px;font-size:.85rem}
-    @media(max-width:500px){header{padding-top:17px}.tag{font-size:.72rem}.hero{padding-top:35px}.search button{padding:10px 12px}}
+
+    .game-panel{display:none;margin-top:16px;background:linear-gradient(145deg,#10284e,#0a1934);border:1px solid #2872b8;border-radius:20px;padding:20px}
+    .game-panel h3{margin:0 0 8px;font-size:1.25rem}
+    .game-description,.game-status{color:var(--muted)}
+    .game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+    .game-cell{min-height:76px;border:1px solid #2b5b91;border-radius:14px;background:#102b54;color:white;font-size:1.8rem;font-weight:800;cursor:pointer}
+    .game-cell:active{transform:scale(.97)}
+    .game-cell:disabled{cursor:default;opacity:.8}
+    .game-cell.winner{background:linear-gradient(100deg,#0879ed,#16b8f5);border-color:#65d9ff}
+    .game-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .game-status{min-height:26px;margin:8px 0 14px}
+    @media(max-width:500px){header{padding-top:17px}.tag{font-size:.72rem}.hero{padding-top:35px}.search button{padding:10px 12px}.game-cell{min-height:68px}}
   </style>
 </head>
 <body>
@@ -67,7 +78,16 @@
         <div><h3>🎮 Le bouton secret</h3><p>Un petit défi amusant : découvre ce qui se cache derrière le bouton.</p></div>
         <button class="primary" id="secretButton" type="button">Découvrir</button>
       </div>
-      <p id="secretResult" aria-live="polite" style="color:var(--cyan);text-align:center;min-height:24px"></p>
+      <div class="game-panel" id="secretGame" aria-live="polite">
+        <h3>🕹️ Retrouve le bouton gagnant !</h3>
+        <p class="game-description">Un seul des 9 boutons est le bon. Trouve-le avec le moins d'essais possible.</p>
+        <div class="game-grid" id="gameGrid"></div>
+        <p class="game-status" id="gameStatus">Choisis un bouton pour commencer.</p>
+        <div class="game-actions">
+          <button class="primary" id="restartGame" type="button">Recommencer</button>
+          <span class="game-description" id="attemptCount">Essais : 0</span>
+        </div>
+      </div>
     </section>
     <section>
       <div class="section-head"><h2>La Ville du Repère</h2><span>Démo sur cet appareil</span></div>
@@ -85,7 +105,42 @@
     function filterSites(){const q=input.value.trim().toLocaleLowerCase('fr');let count=0;cards.forEach(card=>{const show=card.innerText.toLocaleLowerCase('fr').includes(q);card.style.display=show?'':'none';if(show)count++});document.querySelector('#empty').style.display=count?'none':'block'}
     input.addEventListener('input',filterSites);
     document.querySelector('#searchForm').addEventListener('submit',e=>{e.preventDefault();filterSites();if(!input.value.trim())input.focus()});
-    document.querySelector('#secretButton').addEventListener('click',()=>{document.querySelector('#secretResult').textContent='✨ Bravo, tu as trouvé le bouton secret du Repère !'});
+    const gamePanel=document.querySelector('#secretGame');
+    const gameGrid=document.querySelector('#gameGrid');
+    const gameStatus=document.querySelector('#gameStatus');
+    const attemptCount=document.querySelector('#attemptCount');
+    let winningButton=0, attempts=0, gameWon=false;
+    function startSecretGame(){
+      attempts=0;gameWon=false;
+      winningButton=Math.floor(Math.random()*9);
+      gameGrid.innerHTML='';
+      gameStatus.textContent='Choisis un bouton pour trouver le bon !';
+      attemptCount.textContent='Essais : 0';
+      for(let i=0;i<9;i++){
+        const button=document.createElement('button');
+        button.type='button';button.className='game-cell';button.textContent='?';
+        button.setAttribute('aria-label','Bouton mystère '+(i+1));
+        button.addEventListener('click',()=>{
+          if(gameWon||button.disabled)return;
+          attempts++;attemptCount.textContent='Essais : '+attempts;
+          if(i===winningButton){
+            gameWon=true;button.textContent='🏆';button.classList.add('winner');
+            gameGrid.querySelectorAll('button').forEach(cell=>cell.disabled=true);
+            gameStatus.textContent='✨ Bravo, tu as trouvé le bouton secret du Repère !';
+          }else{
+            button.textContent='❌';button.disabled=true;
+            gameStatus.textContent='Pas celui-là ! Essaie un autre bouton.';
+          }
+        });
+        gameGrid.appendChild(button);
+      }
+    }
+    document.querySelector('#secretButton').addEventListener('click',()=>{
+      gamePanel.style.display='block';
+      startSecretGame();
+      gamePanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    document.querySelector('#restartGame').addEventListener('click',startSecretGame);
     const saved=localStorage.getItem('repere-house-date');
     const info=document.querySelector('#houseInfo');
     function showHouse(){const d=localStorage.getItem('repere-house-date');info.textContent=d?'🏡 Ta maison est construite depuis le '+new Date(d).toLocaleString('fr-BE')+'.':'Aucune maison construite pour le moment.'}
