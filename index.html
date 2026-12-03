@@ -30,6 +30,7 @@
     .feature p{color:var(--muted);margin:7px 0 0}.feature h3{margin:0}
     footer{text-align:center;color:#91a5c4;padding:34px 0 45px;font-size:.85rem}
 
+    .crown-feature{position:relative;overflow:hidden;margin:12px 0 22px;padding:22px;border:2px solid #f4d36b;border-radius:22px;background:radial-gradient(circle at 85% 15%,#77551f88,transparent 35%),linear-gradient(120deg,#17132e,#34204f 55%,#161d42);box-shadow:0 0 16px #f4d36b55,0 0 38px #a855f744,inset 0 0 24px #f4d36b12;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.crown-feature h2{margin:5px 0;font-size:clamp(1.5rem,5vw,2.2rem);color:#ffe79a;text-shadow:0 0 14px #f4d36b88}.crown-feature p{margin:5px 0;color:#e5dcff}.crown-feature .crown-label{color:#ffe79a;font-size:.78rem;font-weight:900;letter-spacing:2px}.crown-feature a{display:inline-block;background:linear-gradient(100deg,#f6d56f,#f59e0b);color:#24152f;padding:12px 20px;border-radius:13px;font-weight:900;box-shadow:0 0 20px #f4d36b66}.crown-feature a:hover{filter:brightness(1.12);transform:translateY(-2px)}
     .game-panel{display:block;margin-top:10px;background:linear-gradient(145deg,#11285a,#241344);border:1px solid #7d68ed;border-radius:20px;padding:20px;box-shadow:0 0 28px #6b4dff2b}
     .game-panel h3{margin:0 0 8px;font-size:1.25rem}
     .game-description,.game-status{color:var(--muted)}
@@ -49,6 +50,10 @@
     <span class="tag">TON PORTAIL INTERNET</span>
   </header>
   <main class="wrap">
+    <section class="crown-feature" aria-label="Site à la une">
+      <div><div class="crown-label">👑 LE SAINT GRAAL DU REPÈRE</div><h2>CrazyGames</h2><p>Des jeux directement dans ton navigateur, sur ordinateur et sur mobile selon le jeu.</p></div>
+      <a href="https://www.crazygames.com/" target="_blank" rel="noopener noreferrer">🏆 Ouvrir CrazyGames</a>
+    </section>
     <section id="gameSection">
       <div class="section-head"><h2>🎮 Mini-jeu mystère</h2><span>3 chances par partie</span></div>
       <div class="game-panel" id="secretGame" style="display:block" aria-live="polite">
@@ -214,7 +219,7 @@
               de:{win:'✨ Glückwunsch, du hast den geheimen Knopf von Le Repère gefunden!',send:'Mach einen Screenshot und schick ihn mir per E-Mail oder Instagram. Ich erkläre dir, warum ich darum bitte.',email:'E-Mail',insta:'Instagram'}
             };
             const msg=messages[locale]||messages.en;
-            gameStatus.innerHTML='<strong>'+msg.win+'</strong><br>'+msg.send+'<br><a href="mailto:sanemnathan@gmail.com">✉️ '+msg.email+'</a> · <a href="https://www.instagram.com/le.repere.officiel/" target="_blank" rel="noopener noreferrer">📸 '+msg.insta+' @le.repere.officiel</a>';
+            gameStatus.innerHTML='<strong>'+msg.win+'</strong><br>'+msg.send+'<br><a href="mailto:le.repere.officiel@gmail.com">✉️ '+msg.email+'</a> · <a href="https://www.instagram.com/le.repere.officiel/" target="_blank" rel="noopener noreferrer">📸 '+msg.insta+' @le.repere.officiel</a>';
           }else{
             button.textContent='❌';button.disabled=true;
             if(attempts>=3){
