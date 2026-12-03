@@ -126,7 +126,15 @@
           if(i===winningButton){
             gameWon=true;button.textContent='🏆';button.classList.add('winner');
             gameGrid.querySelectorAll('button').forEach(cell=>cell.disabled=true);
-            gameStatus.textContent='✨ Bravo, tu as trouvé le bouton secret du Repère !';
+            const locale=(navigator.languages&&navigator.languages[0]||navigator.language||'fr').toLowerCase().split('-')[0];
+            const messages={
+              fr:{win:'✨ Bravo, tu as trouvé le bouton mystère du Repère !',send:'Fais une capture d’écran et envoie-la-moi par e-mail ou sur Instagram. Je t’expliquerai pourquoi je te la demande.',email:'E-mail',insta:'Instagram'},
+              en:{win:'✨ Well done, you found Le Repère’s mystery button!',send:'Take a screenshot and send it to me by email or on Instagram. I’ll explain why I asked for it.',email:'Email',insta:'Instagram'},
+              nl:{win:'✨ Goed gedaan, je hebt de mysterieuze knop van Le Repère gevonden!',send:'Maak een screenshot en stuur die via e-mail of Instagram. Ik leg uit waarom ik erom vraag.',email:'E-mail',insta:'Instagram'},
+              de:{win:'✨ Glückwunsch, du hast den geheimen Knopf von Le Repère gefunden!',send:'Mach einen Screenshot und schick ihn mir per E-Mail oder Instagram. Ich erkläre dir, warum ich darum bitte.',email:'E-Mail',insta:'Instagram'}
+            };
+            const msg=messages[locale]||messages.en;
+            gameStatus.innerHTML='<strong>'+msg.win+'</strong><br>'+msg.send+'<br><a href="mailto:sanemnathan@gmail.com">✉️ '+msg.email+'</a> · <a href="https://www.instagram.com/le.repere.officiel/" target="_blank" rel="noopener noreferrer">📸 '+msg.insta+' @le.repere.officiel</a>';
           }else{
             button.textContent='❌';button.disabled=true;
             gameStatus.textContent='Pas celui-là ! Essaie un autre bouton.';
